@@ -44,8 +44,8 @@ export interface ProfileContent {
 export const profile: ProfileContent = {
   name: { zh: "张朔", en: "Shuo Zhang" },
   role: {
-    zh: "固体力学博士研究生（在读）",
-    en: "Ph.D. Student in Solid Mechanics",
+    zh: "博士研究生（在读）",
+    en: "Ph.D. Student",
   },
   intro: {
     zh: "",
@@ -95,11 +95,11 @@ export const copy = {
       intro: "简介",
       education: "教育",
       research: "研究方向",
-      works: "代表作",
+      works: "研究成果",
       contact: "联系方式",
     },
     skip: "跳到主要内容",
-    eyebrow: "航空 · 模拟飞行 · 固体力学",
+    eyebrow: "固体力学",
     heroLead: "保持好奇，探索结构与飞行的边界。",
     github: "访问 GitHub",
     email: "发送邮件",
@@ -138,7 +138,7 @@ export const copy = {
       contact: "Contact",
     },
     skip: "Skip to main content",
-    eyebrow: "Aviation · Flight Simulation · Solid Mechanics",
+    eyebrow: "Solid Mechanics",
     heroLead: "Stay curious. Explore the boundaries of structures and flight.",
     github: "Visit GitHub",
     email: "Send an email",
