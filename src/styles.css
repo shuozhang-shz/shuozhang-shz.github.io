@@ -323,25 +323,29 @@ p {
   margin-top: 0;
 }
 
-h1 {
-  margin-bottom: 1.35rem;
-  font-size: clamp(4rem, 9.5vw, 7.8rem);
+.hero-name {
+  margin-bottom: 1.65rem;
+  font-size: clamp(3.7rem, 7.6vw, 6.4rem);
   font-weight: 750;
   letter-spacing: -0.065em;
-  line-height: 0.83;
+  line-height: 0.9;
 }
 
-h1 > span {
+.hero-name-en {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+}
+
+.hero-name > span {
   display: block;
 }
 
 .name-secondary {
-  margin-top: 0.8rem;
+  margin-top: 1.2rem;
   color: transparent;
   font-size: 0.34em;
   font-weight: 630;
   letter-spacing: -0.035em;
-  line-height: 1;
+  line-height: 1.2;
   background: linear-gradient(100deg, var(--blue-deep), var(--blue-bright) 58%, var(--cyan));
   -webkit-background-clip: text;
   background-clip: text;
@@ -1039,8 +1043,16 @@ footer a {
     padding: 8.5rem 0 5rem;
   }
 
-  h1 {
-    font-size: clamp(4.1rem, 22vw, 6.1rem);
+  .hero-name {
+    font-size: clamp(3.6rem, 18vw, 5.3rem);
+  }
+
+  .hero-name-en {
+    font-size: clamp(3.3rem, 16.5vw, 4.9rem);
+  }
+
+  .name-secondary {
+    margin-top: 1rem;
   }
 
   .hero-lead {

@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from "motion/react";
 import {
   ArrowDown,
   ArrowUpRight,
-  AtSign,
   BookOpen,
   Check,
   ChevronRight,
@@ -11,6 +10,7 @@ import {
   Copy,
   GraduationCap,
   MapPin,
+  Mail,
   Moon,
   Plane,
   Sparkles,
@@ -202,7 +202,7 @@ export default function App() {
               <span className="eyebrow-dot" />
               {c.eyebrow}
             </div>
-            <h1 id="hero-title">
+            <h1 id="hero-title" className={`hero-name hero-name-${locale}`}>
               <span>{localized(profile.name, locale)}</span>
               <span className="name-secondary">{locale === "zh" ? "Shuo Zhang" : "张朔"}</span>
             </h1>
@@ -239,7 +239,7 @@ export default function App() {
                 whileTap={{ scale: 0.97 }}
                 transition={spring}
               >
-                <AtSign size={18} />
+                <Mail size={18} />
                 {c.email}
               </motion.a>
             </div>
@@ -411,7 +411,7 @@ export default function App() {
                   whileTap={{ scale: 0.98 }}
                   transition={spring}
                 >
-                  <AtSign size={18} />
+                  <Mail size={18} />
                   <span>{profile.email}</span>
                   <ChevronRight size={18} />
                 </motion.a>
