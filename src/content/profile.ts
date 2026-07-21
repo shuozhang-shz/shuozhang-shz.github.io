@@ -48,16 +48,14 @@ export const profile: ProfileContent = {
     en: "Ph.D. Student in Solid Mechanics",
   },
   intro: {
-    zh: "航空、模拟飞行爱好者",
+    zh: "",
     en: "Aviation and flight simulation enthusiast.",
   },
-  location: { zh: "法国洛里昂", en: "Lorient, France" },
+  location: { zh: "浙江省杭州市", en: "Hangzhou, China"}
   email: "shuo_zhang@zju.edu.cn",
   githubUsername: "shuozhang-shz",
   interests: [
-    { zh: "航空", en: "Aviation" },
-    { zh: "模拟飞行", en: "Flight Simulation" },
-    { zh: "固体力学", en: "Solid Mechanics" },
+    { zh: "软物质力学", en: "Soft Matter Mechanics" },
   ],
   education: [
     {
@@ -84,7 +82,7 @@ export const profile: ProfileContent = {
         zh: "飞行器设计与工程",
         en: "Aircraft Design and Engineering",
       },
-      degree: { zh: "本科", en: "Bachelor's Degree" },
+      degree: { zh: "学士", en: "Bachelor" },
     },
   ],
   research: [],
@@ -96,9 +94,9 @@ export const copy = {
     nav: {
       intro: "简介",
       education: "教育",
-      research: "研究",
+      research: "研究方向",
       works: "代表作",
-      contact: "联系",
+      contact: "联系方式",
     },
     skip: "跳到主要内容",
     eyebrow: "航空 · 模拟飞行 · 固体力学",
