@@ -24,6 +24,7 @@ import { useGitHubData } from "./hooks/useGitHubData";
 type Theme = "light" | "dark";
 
 const spring = { type: "spring" as const, bounce: 0, duration: 0.4 };
+const logoUrl = `${import.meta.env.BASE_URL}logo.png`;
 
 function localized(value: LocalizedText, locale: Locale): string {
   return value[locale];
@@ -151,7 +152,9 @@ export default function App() {
         transition={spring}
       >
         <a className="brand" href="#about" aria-label={localized(profile.name, locale)}>
-          <span className="brand-mark">ZS</span>
+          <span className="brand-mark">
+            <img src={logoUrl} alt="" />
+          </span>
           <span className="brand-name">{localized(profile.name, locale)}</span>
         </a>
 
@@ -431,7 +434,9 @@ export default function App() {
 
       <footer>
         <div>
-          <span className="brand-mark brand-mark-small">ZS</span>
+          <span className="brand-mark brand-mark-small">
+            <img src={logoUrl} alt="" />
+          </span>
           <p>{c.footer}</p>
         </div>
         <a href={githubUrl} target="_blank" rel="noreferrer">

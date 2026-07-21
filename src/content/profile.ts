@@ -51,7 +51,7 @@ export const profile: ProfileContent = {
     zh: "",
     en: "Aviation and flight simulation enthusiast.",
   },
-  location: { zh: "浙江省杭州市", en: "Hangzhou, China"}
+  location: { zh: "浙江省杭州市", en: "Hangzhou, China" },
   email: "shuo_zhang@zju.edu.cn",
   githubUsername: "shuozhang-shz",
   interests: [
