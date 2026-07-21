@@ -4,11 +4,14 @@ import {
   ArrowDown,
   ArrowUpRight,
   BookOpen,
+  CakeSlice,
   Check,
   ChevronRight,
   Code2,
   Copy,
+  FileText,
   GraduationCap,
+  Lightbulb,
   MapPin,
   Mail,
   Moon,
@@ -90,7 +93,7 @@ export default function App() {
   const [theme, setTheme] = useState<Theme>(initialTheme);
   const [copied, setCopied] = useState(false);
   const [avatarFailed, setAvatarFailed] = useState(false);
-  const { data: github, status } = useGitHubData(profile.githubUsername);
+  const { data: github } = useGitHubData(profile.githubUsername);
   const reducedMotion = useReducedMotion();
   const c = copy[locale];
 
@@ -109,16 +112,7 @@ export default function App() {
 
   const githubUrl = github?.user.html_url ?? `https://github.com/${profile.githubUsername}`;
   const avatarUrl = github?.user.avatar_url;
-  const location = github?.user.location ?? localized(profile.location, locale);
   const repos = github?.repos.slice(0, 6) ?? [];
-  const statusText =
-    status === "live"
-      ? c.profileLive
-      : status === "cached"
-        ? c.profileCached
-        : status === "loading"
-          ? c.profileLoading
-          : c.profileFallback;
 
   const toggleLocale = () => setLocale((current) => (current === "zh" ? "en" : "zh"));
   const toggleTheme = () => setTheme((current) => (current === "light" ? "dark" : "light"));
@@ -268,17 +262,17 @@ export default function App() {
               </div>
               <div className="portrait-meta">
                 <div>
-                  <span className={`status-dot status-${status}`} />
-                  <span>{statusText}</span>
+                  <MapPin size={15} aria-hidden="true" />
+                  <span>{c.location} {localized(profile.location, locale)}</span>
                 </div>
                 <div>
-                  <MapPin size={15} aria-hidden="true" />
-                  <span>{c.location} {location}</span>
+                  <CakeSlice size={15} aria-hidden="true" />
+                  <span>{c.birthday} {profile.birthDate}</span>
                 </div>
               </div>
             </div>
             <span className="orbit-label orbit-label-one">01</span>
-            <span className="orbit-label orbit-label-two">N 47.75°</span>
+            <span className="orbit-label orbit-label-two">N 30.27°</span>
           </motion.div>
 
           <a className="scroll-cue" href="#education" aria-label={c.educationTitle}>
@@ -346,13 +340,27 @@ export default function App() {
                 title={c.worksTitle}
                 icon={<BookOpen size={20} />}
               />
-              <article className="placeholder-card placeholder-card-accent">
-                <div className="placeholder-orbit" aria-hidden="true">
-                  <span />
-                  <Star size={20} />
+              <article className="results-card">
+                <div className="result-item">
+                  <span className="result-icon" aria-hidden="true">
+                    <FileText size={20} />
+                  </span>
+                  <div>
+                    <span className="result-index">01</span>
+                    <h3>{c.papersTitle}</h3>
+                    <p>{c.papersBody}</p>
+                  </div>
                 </div>
-                <h3>{c.comingSoon}</h3>
-                <p>{c.comingSoonWorks}</p>
+                <div className="result-item">
+                  <span className="result-icon" aria-hidden="true">
+                    <Lightbulb size={20} />
+                  </span>
+                  <div>
+                    <span className="result-index">02</span>
+                    <h3>{c.patentsTitle}</h3>
+                    <p>{c.patentsBody}</p>
+                  </div>
+                </div>
               </article>
             </Reveal>
           </section>

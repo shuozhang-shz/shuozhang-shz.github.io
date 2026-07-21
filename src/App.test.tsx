@@ -32,7 +32,9 @@ describe("personal site", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("张朔");
     expect(screen.getByText("浙江大学")).toBeInTheDocument();
     expect(screen.getByText("西南交通大学")).toBeInTheDocument();
-    expect(screen.getAllByText("内容持续更新中")).toHaveLength(2);
+    expect(screen.getByText("内容持续更新中")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "论文成果" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "专利成果" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "GitHub 项目" })).not.toBeInTheDocument();
   });
 
@@ -43,6 +45,8 @@ describe("personal site", () => {
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Shuo Zhang");
     expect(screen.getByRole("heading", { name: "Education" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Research Outputs" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Research Outputs" })).toBeInTheDocument();
     expect(screen.getByText("Zhejiang University")).toBeInTheDocument();
     expect(localStorage.getItem("locale")).toBe("en");
   });
@@ -78,12 +82,14 @@ describe("personal site", () => {
     expect(screen.getByRole("heading", { name: "flight-lab" })).toBeInTheDocument();
   });
 
-  it("keeps the local profile usable when GitHub is unavailable", async () => {
+  it("keeps fixed personal details visible when GitHub is unavailable", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     render(<App />);
 
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("张朔");
-    await waitFor(() => expect(screen.getByText("GitHub 资料暂不可用")).toBeInTheDocument());
+    expect(screen.getByText("现居 浙江省杭州市")).toBeInTheDocument();
+    expect(screen.getByText("生日 2004.07.24")).toBeInTheDocument();
+    expect(screen.queryByText(/GitHub 资料/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /访问 GitHub/ })).toHaveAttribute(
       "href",
       "https://github.com/shuozhang-shz",
